@@ -6,7 +6,7 @@ class BanditEnvironment:
         self.n_arms = n_arms
         self.probabilities = np.random.normal(mean, std_dev, n_arms)  # Normal distribution for each arm
         self.probabilities = np.clip(self.probabilities, 0, 1)  # Ensure probabilities are between 0 and 1
-
+       
     def pull_arm(self, arm):
         """Simulate pulling an arm and return a reward (1 or 0) based on the arm's probability."""
         if arm < 0 or arm >= self.n_arms:
@@ -36,6 +36,11 @@ class EpsilonGreedyAgent:
         new_value = value + (reward - value) / n
         self.Q[arm] = new_value
 
+    def print_estimates(self):
+        """Print the estimated values and counts for each arm."""
+        print("Estimated values (Q):", self.Q)
+        print("Counts of pulls:", self.counts)
+
 def experiment(n_arms=10, epsilon=0.1, n_steps=1000):
     env = BanditEnvironment(n_arms)
     agent = EpsilonGreedyAgent(n_arms, epsilon)
@@ -47,25 +52,19 @@ def experiment(n_arms=10, epsilon=0.1, n_steps=1000):
         agent.update(arm, reward)
         rewards[step] = reward
 
+    print("Experiment completed with epsilon =", epsilon)
+    print("True probabilities of each arm:\n", env.probabilities)
+    agent.print_estimates()
+    print("Total reward accumulated:", np.sum(rewards))
+    print("\n")
     return rewards, env.probabilities
 
-def plot_results(rewards, probabilities):
-    plt.figure(figsize=(12, 6))
-    plt.plot(np.cumsum(rewards), label='Cumulative Reward')
-    plt.title('Cumulative Reward over Time')
-    plt.xlabel('Steps')
-    plt.ylabel('Cumulative Reward')
-    plt.legend()
-    plt.grid()
-    plt.show()
-
-    print("True probabilities of each arm:", probabilities)
-
-def run_diff_epsilon_experiments(n_arms=10, n_steps=1000, epsilons=[0.01, 0.1, 0.2]):
+def run_diff_epsilon_experiments(n_arms=10, n_steps=1000, epsilons=[0, 0.01, 0.1, 0.2, 0.5]):
     plt.figure(figsize=(12, 6))
     for epsilon in epsilons:
         rewards, probabilities = experiment(n_arms, epsilon, n_steps)
         plt.plot(np.cumsum(rewards), label=f'Epsilon={epsilon}')
+
     plt.title('Cumulative Reward over Time for Different Epsilon Values')
     plt.xlabel('Steps')
     plt.ylabel('Cumulative Reward')
@@ -78,9 +77,5 @@ if __name__ == "__main__":
     epsilon = 0.1
     n_steps = 1000
 
-    # Run a single experiment with the specified parameters
-    rewards, probabilities = experiment(n_arms, epsilon, n_steps)
-    plot_results(rewards, probabilities)
-
     # Run experiments with different epsilon values
-    run_diff_epsilon_experiments(n_arms, n_steps, epsilons=[0.01, 0.1, 0.2])
+    run_diff_epsilon_experiments(n_arms, n_steps, epsilons=[0, 0.01, 0.1, 0.2, 0.5])
