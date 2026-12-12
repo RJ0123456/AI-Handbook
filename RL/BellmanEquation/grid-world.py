@@ -1,3 +1,4 @@
+# Model Base. Determistic Action, Deterministic Transition, Deterministic Reward
 # Value iteration and policy iteration for a simple grid world environment
 from typing import Optional
 from matplotlib.pylab import size

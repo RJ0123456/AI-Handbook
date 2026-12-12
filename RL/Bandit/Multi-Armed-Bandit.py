@@ -1,3 +1,5 @@
+# Expliotation and Exploration in Multi-Armed Bandit Problem
+# episilon-greedy strategy for balancing exploration and exploitation
 import numpy as np
 import matplotlib.pyplot as plt
 
