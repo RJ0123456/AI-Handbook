@@ -1,5 +1,6 @@
-# Expliotation and Exploration in Multi-Armed Bandit Problem
-# episilon-greedy strategy for balancing exploration and exploitation
+# Exploitation and Exploration in Multi-Armed Bandit Problem
+# epsilon-greedy strategy for balancing exploration and exploitation.
+# Robbins-Monro(RM) stochastic approximation algorithm for updating the estimated value of each arm.
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -34,6 +35,11 @@ class EpsilonGreedyAgent:
         self.counts[arm] += 1
         n = self.counts[arm]
         value = self.Q[arm]
+        # Mean estimate update formula: Q_new = Q_old + (reward - Q_old) / n. 
+        # The mean estimate is not a weighted average of the rewards received from that arm, but rather an incremental update that adjusts the estimate based on the new reward and the number of times the arm has been pulled. 
+        # Pro: This approach allows for efficient updating without storing all past rewards.
+        # The algorithm is Stochastic Approximation [Stochastic iteration Algorithm].
+        #
         # Update the estimated value using incremental formula
         new_value = value + (reward - value) / n
         self.Q[arm] = new_value
