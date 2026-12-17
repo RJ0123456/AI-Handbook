@@ -46,32 +46,32 @@
 ### 2.1 强化学习的基本过程
 
 ![alt text](image1.png)
-在时间步 \(t\)，智能体观察状态 \(S_t\)，选择动作 \(A_t\)，环境返回奖励 \(R\_{t+1}\)，并进入下一个状态 \(S\_{t+1}\)。
+在时间步 \(t\)，智能体观察状态 \(S_t\)，选择动作 \(A_t\)，环境返回奖励 \(R_{t+1}\)，并进入下一个状态 \(S_{t+1}\)。
 
 | 符号                |  含义                 |
 | ------------------- | -------------------- |
 | \(S_t\)           | 当前状态 State           |
 | \(A_t\)           | 当前动作 Action          |
-| \(R\_{t+1}\)      | 执行动作后获得的即时奖励 Reward |
-| \(S\_{t+1}\)      | 下一个状态               |
+| \(R_{t+1}\)      | 执行动作后获得的即时奖励 Reward |
+| \(S_{t+1}\)      | 下一个状态               |
 | \(\gamma\)        | 折扣因子 Discount Factor |
 | \(\pi(a\mid s)\)  | 在状态 s 下选择动作 a 的概率  |
 | \(P(s'\mid s,a)\) | 状态转移概率               |
 
 强化学习的目标不是让每一步的 Reward 最大，而是让长期累计奖励的期望最大。
 
-### 2.2 Return（累计回报
+### 2.2 Return（累计回报）
 
 假设智能体在时间 \(t\) 之后获得了一系列奖励：
 
-\[ R\_{t+1},R\_{t+2},R\_{t+3},\ldots \]
+\[ R_{t+1},R_{t+2},R_{t+3},\ldots \]
 
 我们定义累计折扣回报 Return：
-\[ \boxed{ G_t=\sum\_{k=0}^{\infty}\gamma^kR\_{t+k+1} } \]
+\[ \boxed{ G_t=\sum_{k=0}^{\infty}\gamma^kR_{t+k+1} } \]
 
 展开就是：
 
-\[ G_t=R\_{t+1}+\gamma R\_{t+2} +\gamma^2R\_{t+3}+\cdots \]
+\[ G_t=R_{t+1}+\gamma R_{t+2} +\gamma^2R_{t+3}+\cdots \]
 
 注意 Reward 和 Return 的区别：
 
@@ -103,19 +103,19 @@
 
 根据 Return 的定义：
 
-\[ G_t=R\_{t+1}+\gamma R\_{t+2} +\gamma^2R\_{t+3}+\cdots \]
+\[ G_t=R_{t+1}+\gamma R_{t+2} +\gamma^2R_{t+3}+\cdots \]
 
 我们将第一个奖励单独提取出来：
 
-\[ G_t=R\_{t+1}+ \gamma\left( R\_{t+2}+\gamma R\_{t+3} +\gamma^2R\_{t+4}+\cdots \right) \]
+\[ G_t=R_{t+1}+ \gamma\left( R_{t+2}+\gamma R_{t+3} +\gamma^2R_{t+4}+\cdots \right) \]
 
 而括号里面的内容正好是：
 
-\[ G\_{t+1}=R\_{t+2}+\gamma R\_{t+3} +\gamma^2R\_{t+4}+\cdots \]
+\[ G_{t+1}=R_{t+2}+\gamma R_{t+3} +\gamma^2R_{t+4}+\cdots \]
 
 所以：
 
-\[ \boxed{G_t=R\_{t+1}+\gamma G\_{t+1}} \]
+\[ \boxed{G_t=R_{t+1}+\gamma G_{t+1}} \]
 
 ![alt text](image3.png)
 这个公式还不是完整的贝尔曼方程，但它是贝尔曼方程的数学基础。
@@ -145,7 +145,7 @@ def G(t):
 
 定义状态价值函数（State Value Function）：
 
-\[ \boxed{ V^\pi(s)=\mathbb E\_\pi[G_t\mid S_t=s] } \]
+\[ \boxed{ V^\pi(s)=\mathbb E_\pi[G_t\mid S_t=s] } \]
 
 它的含义是：
 
@@ -153,31 +153,31 @@ def G(t):
 
 将之前推导的 Return 递归公式代入：
 
-\[ V^\pi(s)= \mathbb E\_\pi[ R\_{t+1}+\gamma G\_{t+1} \mid S_t=s ] \]
+\[ V^\pi(s)= \mathbb E_\pi[ R_{t+1}+\gamma G_{t+1} \mid S_t=s ] \]
 
 利用期望的线性性质，以及马尔可夫性质：
 
-\[ \begin{aligned} V^\pi(s) &=\mathbb E\_\pi[ R\_{t+1}+\gamma \mathbb E\_\pi[G\_{t+1}\mid S\_{t+1}] \mid S_t=s ] \end{aligned} \]
+\[ \begin{aligned} V^\pi(s) &=\mathbb E_\pi[ R_{t+1}+\gamma \mathbb E_\pi[G_{t+1}\mid S_{t+1}] \mid S_t=s ] \end{aligned} \]
 
 因为：
 
-\[ V^\pi(S\_{t+1})= \mathbb E\_\pi[G\_{t+1}\mid S\_{t+1}] \]
+\[ V^\pi(S_{t+1})= \mathbb E_\pi[G_{t+1}\mid S_{t+1}] \]
 
 所以最终得到：
 
-\[ \boxed{ V^\pi(s)= \mathbb E\_\pi[ R\_{t+1}+\gamma V^\pi(S\_{t+1}) \mid S_t=s ] } \]
+\[ \boxed{ V^\pi(s)= \mathbb E_\pi[ R_{t+1}+\gamma V^\pi(S_{t+1}) \mid S_t=s ] } \]
 
 **这就是状态价值函数的贝尔曼期望方程（Bellman Expectation Equation）。**
 
 推导过程可以总结为：
 
-\[ \begin{aligned} G_t&=R\_{t+1}+\gamma G\_{t+1}\\\\[8pt] V^\pi(s)&=\mathbb E\_\pi[G_t\mid S_t=s]\\\\[8pt] &\Downarrow\\\\[8pt] V^\pi(s)&=\mathbb E\_\pi[ R\_{t+1}+\gamma V^\pi(S\_{t+1}) \mid S_t=s] \end{aligned} \]
+\[ \begin{aligned} G_t&=R_{t+1}+\gamma G_{t+1}\\\\[8pt] V^\pi(s)&=\mathbb E_\pi[G_t\mid S_t=s]\\\\[8pt] &\Downarrow\\\\[8pt] V^\pi(s)&=\mathbb E_\pi[ R_{t+1}+\gamma V^\pi(S_{t+1}) \mid S_t=s] \end{aligned} \]
 
 ## 四、贝尔曼期望方程的完整形式
 
 前面的公式使用了数学期望符号。为了真正理解如何进行计算，我们需要将数学期望展开。
 
-\[ \boxed{ V^\pi(s)= \sum_a\pi(a\mid s) \sum\_{s',r}p(s',r\mid s,a) [r+\gamma V^\pi(s')] } \]
+\[ \boxed{ V^\pi(s)= \sum_a\pi(a\mid s) \sum_{s',r}p(s',r\mid s,a) [r+\gamma V^\pi(s')] } \]
 
 这是状态价值函数贝尔曼期望方程的完整形式。
 
@@ -192,7 +192,7 @@ def G(t):
 
 第二层：
 
-\[ \sum\_{s',r}p(s',r\mid s,a) \]
+\[ \sum_{s',r}p(s',r\mid s,a) \]
 
 表示执行一个动作之后，环境可能产生不同的下一个状态和奖励。
 
@@ -233,13 +233,13 @@ def G(t):
 
 ### 5.1 State Value Function（V 函数）
 
-\[ V^\pi(s)=\mathbb E\_\pi[G_t\mid S_t=s] \]
+\[ V^\pi(s)=\mathbb E_\pi[G_t\mid S_t=s] \]
 
 衡量的是：**处于某个状态有多好。**
 
 ### 5.2 Action Value Function（Q 函数）
 
-\[ Q^\pi(s,a)= \mathbb E\_\pi[G_t\mid S_t=s,A_t=a] \]
+\[ Q^\pi(s,a)= \mathbb E_\pi[G_t\mid S_t=s,A_t=a] \]
 
 衡量的是：**在某个状态下，先执行指定动作，之后按照策略 π 行动，有多好。**
 ![alt text](image6.png)
@@ -254,19 +254,19 @@ def G(t):
 
 从 Q 函数的定义出发：
 
-\[ Q^\pi(s,a)= \mathbb E\_\pi[ R\_{t+1}+\gamma G\_{t+1} \mid S_t=s,A_t=a ] \]
+\[ Q^\pi(s,a)= \mathbb E_\pi[ R_{t+1}+\gamma G_{t+1} \mid S_t=s,A_t=a ] \]
 
 得到：
 
-\[ \boxed{ Q^\pi(s,a)= \mathbb E\_\pi[ R\_{t+1}+\gamma Q^\pi(S\_{t+1},A\_{t+1}) \mid S_t=s,A_t=a ] } \]
+\[ \boxed{ Q^\pi(s,a)= \mathbb E_\pi[ R_{t+1}+\gamma Q^\pi(S_{t+1},A_{t+1}) \mid S_t=s,A_t=a ] } \]
 
 将期望展开：
 
-\[ \boxed{ \begin{aligned} Q^\pi(s,a) =&\sum\_{s',r}p(s',r\mid s,a)\\\ &\left[ r+\gamma\sum\_{a'}\pi(a'\mid s') Q^\pi(s',a') \right] \end{aligned} } \]
+\[ \boxed{ \begin{aligned} Q^\pi(s,a) =&\sum_{s',r}p(s',r\mid s,a) \left[ r+\gamma\sum_{a'}\pi(a'\mid s') Q^\pi(s',a') \right] \end{aligned} } \]
 
 也可以写成：
 
-\[ Q^\pi(s,a)= \sum\_{s',r}p(s',r\mid s,a) [r+\gamma V^\pi(s')] \]
+\[ Q^\pi(s,a)= \sum_{s',r}p(s',r\mid s,a) [r+\gamma V^\pi(s')] \]
 
 因此 V 函数和 Q 函数实际上是相互关联的。
 
@@ -304,15 +304,15 @@ $$ \boxed{ V^*(s)= \max_a \sum_{s',r}p(s',r\mid s,a) [r+\gamma V^*(s')] }$$
 
 这是 Q-Learning 和 DQN 的理论基础。
 
-$$\boxed{ Q^*(s,a)= \mathbb E[ R\_{t+1}+\gamma \max_{a'}Q^*(S\_{t+1},a') \mid S_t=s,A_t=a ] }$$
+$$\boxed{ Q^*(s,a)= \mathbb E[ R_{t+1}+\gamma \max_{a'}Q^*(S_{t+1},a') \mid S_t=s,A_t=a ] }$$
 
 完整形式：
 
-$$\boxed{ Q^*(s,a)= \sum_{s',r}p(s',r\mid s,a) \left[ r+\gamma\max\_{a'}Q^*(s',a') \right] }$$
+$$\boxed{ Q^*(s,a)= \sum_{s',r}p(s',r\mid s,a) \left[ r+\gamma\max_{a'}Q^*(s',a') \right] }$$
 
 理解这个公式时，需要特别注意：
 
-当前动作 a 已经确定，max 操作发生在下一个状态 \\(s'\\) 的动作选择上。
+当前动作 a 已经确定，max 操作发生在下一个状态 \(s'\) 的动作选择上。
 
 ### 6.3 期望方程与最优方程的区别
 
@@ -422,11 +422,11 @@ Iteration 5: [81. 90. 100.  0.]
 
 我们可以定义一个贝尔曼算子（Bellman Operator）：
 
-\[ (T^\pi V)(s)= \mathbb E\_\pi[r+\gamma V(s')\mid s] \]
+\[ (T^\pi V)(s)= \mathbb E_\pi[r+\gamma V(s')\mid s] \]
 
 那么价值更新可以写成：
 
-\[ V\_{k+1}=T^\pi V_k \]
+\[ V_{k+1}=T^\pi V_k \]
 
 真实的价值函数满足：
 
@@ -438,11 +438,11 @@ Iteration 5: [81. 90. 100.  0.]
 
 对于两个不同的价值函数 V 和 U：
 
-\[ \begin{aligned} &|(T^\pi V)(s)-(T^\pi U)(s)|\\\ &=\gamma\left| \mathbb E\_\pi[V(s')-U(s')\mid s] \right|\\\ &\leq\gamma\\|V-U\\|\_\infty \end{aligned} \]
+\[ \begin{aligned} &|(T^\pi V)(s)-(T^\pi U)(s)|\\\ &=\gamma\left|| \mathbb E_\pi[V(s')-U(s')\mid s] \right|\\\ &\leq\gamma\|V-U\|_\infty \end{aligned} \]
 
 因此：
 
-\[ \boxed{ \\|T^\pi V-T^\pi U\\|\_\infty \leq\gamma\\|V-U\\|_\infty } \]
+\[ \boxed{ \\||T^\pi V-T^\pi U||_\infty \leq\gamma\\||V-U||_\infty } \]
 
 当 γ 小于 1 时，每次应用贝尔曼算子，两个价值函数之间的最大距离至少按 γ 的比例缩小。
 
@@ -484,11 +484,11 @@ Iteration 5: [81. 90. 100.  0.]
 
 贝尔曼最优方程：
 
-\[ Q^*(s,a)= \mathbb E[r+\gamma\max\_{a'}Q^*(s',a')] \]
+\[ Q^*(s,a)= \mathbb E[r+\gamma\max_{a'}Q^*(s',a')] \]
 
 既然无法直接计算期望，我们就使用一次实际交互的结果，构造一个目标值（Target）：
 
-\[ \boxed{ y=r+\gamma\max\_{a'}Q(s',a') } \]
+\[ \boxed{ y=r+\gamma\max_{a'}Q(s',a') } \]
 
 然后计算当前预测值与目标值的差：
 
@@ -496,7 +496,7 @@ Iteration 5: [81. 90. 100.  0.]
 
 展开：
 
-\[ \boxed{ \delta=r+\gamma\max\_{a'}Q(s',a')-Q(s,a) } \]
+\[ \boxed{ \delta=r+\gamma\max_{a'}Q(s',a')-Q(s,a) } \]
 
 这个 δ 就是 TD Error（Temporal Difference Error，时序差分误差）。
 
@@ -506,7 +506,7 @@ Iteration 5: [81. 90. 100.  0.]
 
 最终得到：
 
-\[ \boxed{ \begin{aligned} Q(s,a)\leftarrow Q(s,a)+\alpha \big[ &r+\gamma\max\_{a'}Q(s',a')\\\ &-Q(s,a) \big] \end{aligned} } \]
+\[ \boxed{ \begin{aligned} Q(s,a)\leftarrow Q(s,a)+\alpha \big[ &r+\gamma\max_{a'}Q(s',a') - Q(s,a) \big] \end{aligned} } \]
 
 **这就是 Q-Learning 的核心更新公式。**
 
@@ -533,14 +533,14 @@ Iteration 5: [81. 90. 100.  0.]
 
 于是我们使用神经网络：
 
-\[ Q\_\theta(s,a) \]
+\[ Q_\theta(s,a) \]
 
 其中 θ 是神经网络的参数。
 ![alt text](image11.png)
 
 ### 10.1 DQN 的 Prediction
 
-\[ \hat y=Q\_\theta(s,a) \]
+\[ \hat y=Q_\theta(s,a) \]
 
 这是神经网络对当前状态和动作的价值预测。
 
@@ -548,7 +548,7 @@ Iteration 5: [81. 90. 100.  0.]
 
 根据贝尔曼最优方程：
 
-\[ \boxed{ y=r+\gamma(1-d) \max\_{a'}Q\_{\theta^-}(s',a') } \]
+\[ \boxed{ y=r+\gamma(1-d) \max_{a'}Q_{\theta^-}(s',a') } \]
 
 其中：
 
@@ -560,13 +560,13 @@ Iteration 5: [81. 90. 100.  0.]
 
 可以使用均方误差：
 
-\[ \boxed{ L(\theta)= \mathbb E\left[ \left( r+\gamma(1-d)\max\_{a'}Q\_{\theta^-}(s',a') -Q\_\theta(s,a) \right)^2 \right] } \]
+\[ \boxed{ L(\theta)= \mathbb E\left[ \left( r+\gamma(1-d)\max_{a'}Q_{\theta^-}(s',a') -Q_\theta(s,a) \right)^2 \right] } \]
 
 实际工程中也常用 Huber Loss。
 
 然后通过 Backpropagation 更新神经网络参数：
 
-\[ \theta\leftarrow \theta-\eta\nabla\_\theta L(\theta) \]
+\[ \theta\leftarrow \theta-\eta\nabla_\theta L(\theta) \]
 
 ### 10.4 PyTorch 核心实现
 
@@ -645,11 +645,11 @@ q_target = (
 
 | 算法 | 核心价值更新目标 |
 | --------------------- | ---------------------------- |
-| TD(0)                 | \(r+\gamma V(s')\)           |
-| SARSA                 | \(r+\gamma Q(s',a')\)      |
-| Q-Learning            | \(r+\gamma\max\_{a'}Q(s',a')\)  |
-| DQN                   | \(r+\gamma\max\_{a'}Q\_{\theta^-}(s',a')\) |
-| Actor-Critic（常见一步 TD） | \(r+\gamma V\_\phi(s')\) |
+| TD(0) | \(r+\gamma V(s')\) |
+| SARSA | \(r+\gamma Q(s',a')\)      |
+| Q-Learning | \(r+\gamma\max_{a'}Q(s',a')\)  |
+| DQN | \(r+\gamma\max_{a'}Q_{\theta^-}(s',a')\) |
+| Actor-Critic（常见一步 TD） | \(r+\gamma V_\phi(s')\) |
 
 以上公式在终止状态需要将未来价值项置零。
 
@@ -670,7 +670,7 @@ q_target = (
 
 这个实验采用的是贝尔曼最优方程：
 
-\[ V\_{k+1}(s)= \max_a[r(s,a)+\gamma V_k(s')] \]
+\[ V_{k+1}(s)= \max_a[r(s,a)+\gamma V_k(s')] \]
 
 建议按照下面的顺序完成几个工程实验：
 
@@ -689,11 +689,11 @@ q_target = (
 
 **1. 状态价值贝尔曼期望方程**
 
-\[ V^\pi(s)= \mathbb E\_\pi[r+\gamma V^\pi(s')\mid s] \]
+\[ V^\pi(s)= \mathbb E_\pi[r+\gamma V^\pi(s')\mid s] \]
 
 **2. 动作价值贝尔曼期望方程**
 
-\[ Q^\pi(s,a)= \mathbb E\_\pi[r+\gamma Q^\pi(s',a')\mid s,a] \]
+\[ Q^\pi(s,a)= \mathbb E_\pi[r+\gamma Q^\pi(s',a')\mid s,a] \]
 
 **3. 状态价值贝尔曼最优方程**
 
@@ -701,7 +701,7 @@ q_target = (
 
 **4. 动作价值贝尔曼最优方程**
 
-\[ Q^*(s,a)= \mathbb E[r+\gamma\max\_{a'}Q^*(s',a')\mid s,a] \]
+\[ Q^*(s,a)= \mathbb E[r+\gamma\max_{a'}Q^*(s',a')\mid s,a] \]
 
 这四个公式背后其实是同一个思想：
 
