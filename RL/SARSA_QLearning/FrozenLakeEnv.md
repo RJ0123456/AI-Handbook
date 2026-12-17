@@ -1,5 +1,9 @@
 # [Frozen Lake Environment](https://gymnasium.farama.org/environments/toy_text/frozen_lake/)
 
+<div style="text-align: center;">
+    <img src="./frozen_lake.gif" alt="frozen lake">
+</div>
+
 **Frozen Lake** is a classic discrete grid-world environment from the [Toy Text](https://gymnasium.farama.org/environments/toy_text/) collection in Gymnasium. Its core objective is straightforward: **navigate a character from the starting point on a frozen lake to the goal, while avoiding holes in the ice.**
 
 Because the ice surface is "slippery" by default, the character may not always move in the exact direction you specify. This characteristic makes it a quintessential introductory environment for reinforcement learning—particularly for algorithms such as tabular Q-learning, policy iteration, and value iteration.
