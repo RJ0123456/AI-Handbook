@@ -54,6 +54,7 @@ class FrozenLake:
     # SARSA algorithm
     def sarsa(self, num_episodes=500, alpha=0.1, gamma=1.0, espilon=0.1):
         # Q-values for each state-action pair
+        # Table: Q_pi(state, action)
         Q = np.zeros((self.env.observation_space.n, self.env.action_space.n))
         rewards = []
         for episode in range(num_episodes):
@@ -74,6 +75,7 @@ class FrozenLake:
     # Q-learning algorithm
     def qlearning(self,  num_episodes=500, alpha=0.1, gamma=1.0, espilon=0.1):
         # Q_values for each state-action pair
+        # Table: Q_pi(state, action)
         Q = np.zeros((self.env.observation_space.n, self.env.action_space.n))
         rewards = []
         for episode in range(num_episodes):
