@@ -1,5 +1,7 @@
 # [Cart Pole](https://gymnasium.farama.org/environments/classic_control/cart_pole/)
 
+![cart pole](./cart_pole.gif)
+
 **CartPole（小车倒立摆）** 是 Gymnasium 中 [Classic Control](https://gymnasium.farama.org/environments/classic_control/) 系列最具代表性的连续状态控制环境。它的核心任务是：**通过向左或向右推动一辆小车，让铰接在小车上的杆子尽可能长时间保持直立不倒。**
 
 如果说 Frozen Lake 是离散网格与表格型强化学习的“入门课”，那 CartPole 就是连续观测空间、密集奖励与函数逼近（如 DQN、PPO、A2C）的经典试金石。
