@@ -342,6 +342,7 @@ REINFORCE 由 Ronald J. Williams 在 1992 年提出，是经典的 Monte Carlo P
 这个公式与之前学习 MC 算法时计算 Return 的方式完全一致。
 
 ![image4](./image4.png)
+![image](./image7.png)
 
 ### 4.3 为什么可以去掉过去的奖励？
 
@@ -408,7 +409,7 @@ REINFORCE 由 Ronald J. Williams 在 1992 年提出，是经典的 Monte Carlo P
 
 我们希望不断提高这个期望奖励，使它接近 5。
 
-## **5.2 Softmax 的对数梯度**
+### 5.2 Softmax 的对数梯度
 
 假设采样到了动作 \\(a_2\\)，奖励为 5。
 
