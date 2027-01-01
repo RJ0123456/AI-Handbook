@@ -242,7 +242,7 @@ Actor-Critic 则引入 Critic 来估计价值。
 
 定义：
 
-\\[ V^\pi(s)= \mathbb{E}\_{\pi}[G_t|s_t=s] \\]
+\[ V^\pi(s)= \mathbb{E}_{\pi}[G_t|s_t=s] \]
 
 它代表在状态 \\(s\\) 下，按照当前策略继续执行，未来预期可以获得多少奖励。
 
@@ -262,7 +262,7 @@ Actor-Critic 则引入 Critic 来估计价值。
 
 定义：
 
-\[ Q^\pi(s,a)= \mathbb{E}\_{\pi}[G_t|s_t=s,a_t=a] \]
+\[ Q^\pi(s,a)= \mathbb{E}_{\pi}[G_t|s_t=s,a_t=a] \]
 
 它表示：
 
@@ -406,7 +406,7 @@ TD 的核心思想是：
 
 因此可以用下面的式子估计当前状态价值：
 
-\[ V_{\text{target}}= r\_{t+1}+\gamma V_w(s\_{t+1}) \]
+\[ V_{\text{target}}= r_{t+1}+\gamma V_w(s_{t+1}) \]
 
 那么预测误差就是：
 
@@ -462,7 +462,7 @@ TD 的核心思想是：
 
 也就是：
 
-\[ L\_{\text{critic}}=\frac{1}{2}\delta_t^2 \]
+\[ L_{\text{critic}}=\frac{1}{2}\delta_t^2 \]
 
 使用梯度下降：
 
